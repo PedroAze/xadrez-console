@@ -38,13 +38,9 @@ namespace xadrez
                 _capturadas.Add(pecaCapturada);
             }
 
-            if (p is Rei && destino.Coluna == origem.Coluna + 2)
+            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
             {
-                ExecutarRoquePequeno(origem);
-            }
-            if (p is Rei && destino.Coluna == origem.Coluna - 2)
-            {
-                ExecutarRoqueGrande(origem);
+                ExecutarRoque(origem, destino);
             }
             if (p is Peao)
             {
@@ -58,35 +54,35 @@ namespace xadrez
             return pecaCapturada;
         }
 
-        private void ExecutarRoquePequeno(Posicao origemRei)
+        private (Posicao, Posicao) PosicoesDaTorreNoRoque(Posicao origemRei, Posicao destinoRei)
         {
-            Posicao origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
-            Posicao destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
-            Peca torre = Tab.RetirarPeca(origemTorre);
-            torre.IncrementarQteMovimentos();
-            Tab.ColocarPeca(torre, destinoTorre);
-        }
+            Posicao origemTorre, destinoTorre;
 
-        private void ExecutarRoqueGrande(Posicao origemRei)
-        {
-            Posicao origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
-            Posicao destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
-            Peca torre = Tab.RetirarPeca(origemTorre);
-            torre.IncrementarQteMovimentos();
-            Tab.ColocarPeca(torre, destinoTorre);
-        }
-
-        private Peca ExecutarEnPassant(Peca peao, Posicao destino)
-        {
-            Posicao posicaoPeaoCapturado;
-            if (peao.CorPeca == Cor.Branca)
+            if (destinoRei.Coluna > origemRei.Coluna)
             {
-                posicaoPeaoCapturado = new Posicao(destino.Linha + 1, destino.Coluna);
+                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
+                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
             }
             else
             {
-                posicaoPeaoCapturado = new Posicao(destino.Linha - 1, destino.Coluna);
+                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
+                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
             }
+
+            return (origemTorre, destinoTorre);
+        }
+
+        private void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
+        {
+            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
+            Peca torre = Tab.RetirarPeca(origemTorre);
+            torre.IncrementarQteMovimentos();
+            Tab.ColocarPeca(torre, destinoTorre);
+        }
+
+        private Peca ExecutarEnPassant(Peca peaoQueCapturou, Posicao destino)
+        {
+            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
             return Tab.RetirarPeca(posicaoPeaoCapturado);
         }
 
@@ -101,13 +97,9 @@ namespace xadrez
             }
             Tab.ColocarPeca(p, origem);
 
-            if (p is Rei && destino.Coluna == origem.Coluna + 2)
+            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
             {
-                DesfazerRoquePequeno(origem);
-            }
-            if (p is Rei && destino.Coluna == origem.Coluna - 2)
-            {
-                DesfazerRoqueGrande(origem);
+                DesfazerRoque(origem, destino);
             }
             if (p is Peao)
             {
@@ -118,19 +110,9 @@ namespace xadrez
             }
         }
 
-        private void DesfazerRoquePequeno(Posicao origemRei)
+        private void DesfazerRoque(Posicao origemRei, Posicao destinoRei)
         {
-            Posicao origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
-            Posicao destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
-            Peca torre = Tab.RetirarPeca(destinoTorre);
-            torre.DecrementarQteMovimentos();
-            Tab.ColocarPeca(torre, origemTorre);
-        }
-
-        private void DesfazerRoqueGrande(Posicao origemRei)
-        {
-            Posicao origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
-            Posicao destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
+            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
             Peca torre = Tab.RetirarPeca(destinoTorre);
             torre.DecrementarQteMovimentos();
             Tab.ColocarPeca(torre, origemTorre);
@@ -139,16 +121,20 @@ namespace xadrez
         private void DesfazerEnPassant(Peca peaoQueCapturou, Posicao destino)
         {
             Peca peaoCapturado = Tab.RetirarPeca(destino);
-            Posicao posicaoPeaoCapturado;
+            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
+            Tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
+        }
+
+        private Posicao PosicaoDoPeaoCapturado(Peca peaoQueCapturou, Posicao destino)
+        {
             if (peaoQueCapturou.CorPeca == Cor.Branca)
             {
-                posicaoPeaoCapturado = new Posicao(3, destino.Coluna);
+                return new Posicao(destino.Linha + 1, destino.Coluna);
             }
             else
             {
-                posicaoPeaoCapturado = new Posicao(4, destino.Coluna);
+                return new Posicao(destino.Linha - 1, destino.Coluna);
             }
-            Tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
         }
 
 
