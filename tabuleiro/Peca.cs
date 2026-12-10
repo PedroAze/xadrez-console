@@ -52,7 +52,5 @@
         }
 
         public abstract bool[,] MovimentosPossiveis();
-
-
     }
 }

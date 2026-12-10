@@ -98,7 +98,6 @@ namespace xadrez
                 }
             }
             return mat;
-
         }
 
         private bool Livre(Posicao pos)

@@ -10,8 +10,6 @@ namespace xadrez_console
         {
             try
             {
-
-
                 PartidaDeXadrez partida = new();
 
                 while (!partida.Terminada)
@@ -46,12 +44,10 @@ namespace xadrez_console
                 }
                 Console.Clear();
                 Tela.ImprimirPartida(partida);
-
             }
             catch (TabuleiroException e)
             {
                 Console.WriteLine(e.Message);
-
             }
 
             Console.ReadLine();

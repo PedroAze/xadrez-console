@@ -52,7 +52,6 @@
         {
             ValidarPosicao(pos);
             return Peca(pos) != null;
-
         }
 
         public void ValidarPosicao(Posicao pos)

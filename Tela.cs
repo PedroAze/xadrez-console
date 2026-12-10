@@ -35,9 +35,7 @@ namespace xadrez_console
                 Console.Write(8 - i + " ");
                 for (int j = 0; j < tab.Colunas; j++)
                 {
-
                     ImprimirPeca(tab.Peca(i, j));
-
                 }
 
                 Console.WriteLine();
@@ -65,7 +63,6 @@ namespace xadrez_console
                     }
                     ImprimirPeca(tab.Peca(i, j));
                     Console.BackgroundColor = fundoOriginal;
-
                 }
 
                 Console.WriteLine();
@@ -95,7 +92,6 @@ namespace xadrez_console
                 }
                 Console.Write(" ");
             }
-
         }
 
         public static void ImprimirPecasCapturadas(PartidaDeXadrez partida)

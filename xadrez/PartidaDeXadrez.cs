@@ -64,7 +64,6 @@ namespace xadrez
             ColocarNovaPeca('f', 7, new Peao(Tab, Cor.Preta, this));
             ColocarNovaPeca('g', 7, new Peao(Tab, Cor.Preta, this));
             ColocarNovaPeca('h', 7, new Peao(Tab, Cor.Preta, this));
-
         }
 
         public void ColocarNovaPeca(char coluna, int linha, Peca peca)
@@ -266,7 +265,6 @@ namespace xadrez
             {
                 return Cor.Branca;
             }
-
         }
 
         public bool TesteXequemate(Cor cor)
@@ -294,7 +292,6 @@ namespace xadrez
                         }
             }
             return true;
-
         }
 
         private void MudaJogador()
