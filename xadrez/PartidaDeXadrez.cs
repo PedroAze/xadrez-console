@@ -11,12 +11,14 @@ namespace xadrez
         public bool Terminada { get; private set; }
         private HashSet<Peca> _pecas;
         private HashSet<Peca> _capturadas;
+        private readonly JogadasEspeciais _jogadasEspeciais;
         public bool Xeque { get; private set; }
         public Peca VulneravelEnPassant { get; private set; }
 
         public PartidaDeXadrez()
         {
             Tab = new Tabuleiro(8, 8);
+            _jogadasEspeciais = new JogadasEspeciais(Tab);
             Turno = 1;
             JogadorAtual = Cor.Branca;
             Terminada = false;
@@ -111,7 +113,7 @@ namespace xadrez
                 if ((p.CorPeca == Cor.Branca && destino.Linha == 0) || (p.CorPeca == Cor.Preta && destino.Linha == 7))
                 {
                     _pecas.Remove(p);
-                    Peca dama = Promover(p, destino);
+                    Peca dama = _jogadasEspeciais.Promover(p, destino);
                     _pecas.Add(dama);
                 }
             }
@@ -159,62 +161,18 @@ namespace xadrez
 
             if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
             {
-                ExecutarRoque(origem, destino);
+                _jogadasEspeciais.ExecutarRoque(origem, destino);
             }
             if (p is Peao)
             {
                 if (origem.Coluna != destino.Coluna && pecaCapturada == null)
                 {
-                    pecaCapturada = ExecutarEnPassant(p, destino);
+                    pecaCapturada = _jogadasEspeciais.ExecutarEnPassant(p, destino);
                     _capturadas.Add(pecaCapturada);
                 }
             }
 
             return pecaCapturada;
-        }
-
-        private void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
-        {
-            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = Tab.RetirarPeca(origemTorre);
-            torre.IncrementarQteMovimentos();
-            Tab.ColocarPeca(torre, destinoTorre);
-        }
-
-        private (Posicao, Posicao) PosicoesDaTorreNoRoque(Posicao origemRei, Posicao destinoRei)
-        {
-            Posicao origemTorre, destinoTorre;
-
-            if (destinoRei.Coluna > origemRei.Coluna)
-            {
-                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
-                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
-            }
-            else
-            {
-                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
-                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
-            }
-
-            return (origemTorre, destinoTorre);
-        }
-
-        private Peca ExecutarEnPassant(Peca peaoQueCapturou, Posicao destino)
-        {
-            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
-            return Tab.RetirarPeca(posicaoPeaoCapturado);
-        }
-
-        private Posicao PosicaoDoPeaoCapturado(Peca peaoQueCapturou, Posicao destino)
-        {
-            if (peaoQueCapturou.CorPeca == Cor.Branca)
-            {
-                return new Posicao(destino.Linha + 1, destino.Coluna);
-            }
-            else
-            {
-                return new Posicao(destino.Linha - 1, destino.Coluna);
-            }
         }
 
         public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
@@ -230,38 +188,15 @@ namespace xadrez
 
             if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
             {
-                DesfazerRoque(origem, destino);
+                _jogadasEspeciais.DesfazerRoque(origem, destino);
             }
             if (p is Peao)
             {
                 if (origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
                 {
-                    DesfazerEnPassant(p, destino);
+                    _jogadasEspeciais.DesfazerEnPassant(p, destino);
                 }
             }
-        }
-
-        private void DesfazerRoque(Posicao origemRei, Posicao destinoRei)
-        {
-            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = Tab.RetirarPeca(destinoTorre);
-            torre.DecrementarQteMovimentos();
-            Tab.ColocarPeca(torre, origemTorre);
-        }
-
-        private void DesfazerEnPassant(Peca peaoQueCapturou, Posicao destino)
-        {
-            Peca peaoCapturado = Tab.RetirarPeca(destino);
-            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
-            Tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
-        }
-
-        private Peca Promover(Peca peao, Posicao destino)
-        {
-            Tab.RetirarPeca(destino);
-            Peca dama = new Dama(Tab, peao.CorPeca);
-            Tab.ColocarPeca(dama, destino);
-            return dama;
         }
 
         public bool EstaEmXeque(Cor cor)
