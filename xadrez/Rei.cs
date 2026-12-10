@@ -5,6 +5,7 @@ namespace xadrez
     class Rei : Peca
     {
         private PartidaDeXadrez _partida;
+
         public Rei(Tabuleiro tab, Cor cor, PartidaDeXadrez partida) : base(tab, cor)
         {
             _partida = partida;
@@ -13,18 +14,6 @@ namespace xadrez
         public override string ToString()
         {
             return "R";
-        }
-
-        private bool PodeMover(Posicao pos)
-        {
-            Peca p = Tab.Peca(pos);
-            return p == null || p.CorPeca != CorPeca;
-        }
-
-        private bool TesteTorreParaRoque(Posicao pos)
-        {
-            Peca p = Tab.Peca(pos);
-            return p != null && p is Torre && p.CorPeca == CorPeca && p.QteMovimentos == 0;
         }
 
         public override bool[,] MovimentosPossiveis()
@@ -111,6 +100,18 @@ namespace xadrez
             }
 
             return mat;
+        }
+
+        private bool PodeMover(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p == null || p.CorPeca != CorPeca;
+        }
+
+        private bool TesteTorreParaRoque(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p != null && p is Torre && p.CorPeca == CorPeca && p.QteMovimentos == 0;
         }
     }
 }

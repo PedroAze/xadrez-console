@@ -27,116 +27,73 @@ namespace xadrez
             ColocarPecas();
         }
 
-        public Peca ExecutaMovimento(Posicao origem, Posicao destino)
+        private void ColocarPecas()
         {
-            Peca p = Tab.RetirarPeca(origem);
-            p.IncrementarQteMovimentos();
-            Peca pecaCapturada = Tab.RetirarPeca(destino);
-            Tab.ColocarPeca(p, destino);
-            if (pecaCapturada != null)
-            {
-                _capturadas.Add(pecaCapturada);
-            }
+            ColocarNovaPeca('a', 1, new Torre(Tab, Cor.Branca));
+            ColocarNovaPeca('b', 1, new Cavalo(Tab, Cor.Branca));
+            ColocarNovaPeca('c', 1, new Bispo(Tab, Cor.Branca));
+            ColocarNovaPeca('d', 1, new Dama(Tab, Cor.Branca));
+            ColocarNovaPeca('e', 1, new Rei(Tab, Cor.Branca, this));
+            ColocarNovaPeca('f', 1, new Bispo(Tab, Cor.Branca));
+            ColocarNovaPeca('g', 1, new Cavalo(Tab, Cor.Branca));
+            ColocarNovaPeca('h', 1, new Torre(Tab, Cor.Branca));
+            ColocarNovaPeca('a', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('b', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('c', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('d', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('e', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('f', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('g', 2, new Peao(Tab, Cor.Branca, this));
+            ColocarNovaPeca('h', 2, new Peao(Tab, Cor.Branca, this));
 
-            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
-            {
-                ExecutarRoque(origem, destino);
-            }
-            if (p is Peao)
-            {
-                if (origem.Coluna != destino.Coluna && pecaCapturada == null)
-                {
-                    pecaCapturada = ExecutarEnPassant(p, destino);
-                    _capturadas.Add(pecaCapturada);
-                }
-            }
+            ColocarNovaPeca('a', 8, new Torre(Tab, Cor.Preta));
+            ColocarNovaPeca('b', 8, new Cavalo(Tab, Cor.Preta));
+            ColocarNovaPeca('c', 8, new Bispo(Tab, Cor.Preta));
+            ColocarNovaPeca('d', 8, new Dama(Tab, Cor.Preta));
+            ColocarNovaPeca('e', 8, new Rei(Tab, Cor.Preta, this));
+            ColocarNovaPeca('f', 8, new Bispo(Tab, Cor.Preta));
+            ColocarNovaPeca('g', 8, new Cavalo(Tab, Cor.Preta));
+            ColocarNovaPeca('h', 8, new Torre(Tab, Cor.Preta));
+            ColocarNovaPeca('a', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('b', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('c', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('d', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('e', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('f', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('g', 7, new Peao(Tab, Cor.Preta, this));
+            ColocarNovaPeca('h', 7, new Peao(Tab, Cor.Preta, this));
 
-            return pecaCapturada;
         }
 
-        private (Posicao, Posicao) PosicoesDaTorreNoRoque(Posicao origemRei, Posicao destinoRei)
+        public void ColocarNovaPeca(char coluna, int linha, Peca peca)
         {
-            Posicao origemTorre, destinoTorre;
-
-            if (destinoRei.Coluna > origemRei.Coluna)
-            {
-                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
-                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
-            }
-            else
-            {
-                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
-                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
-            }
-
-            return (origemTorre, destinoTorre);
+            Tab.ColocarPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
+            _pecas.Add(peca);
         }
 
-        private void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
+        public void ValidarPosicaoDeOrigem(Posicao pos)
         {
-            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = Tab.RetirarPeca(origemTorre);
-            torre.IncrementarQteMovimentos();
-            Tab.ColocarPeca(torre, destinoTorre);
-        }
-
-        private Peca ExecutarEnPassant(Peca peaoQueCapturou, Posicao destino)
-        {
-            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
-            return Tab.RetirarPeca(posicaoPeaoCapturado);
-        }
-
-        public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
-        {
-            Peca p = Tab.RetirarPeca(destino);
-            p.DecrementarQteMovimentos();
-            if (pecaCapturada != null)
+            if (Tab.Peca(pos) == null)
             {
-                Tab.ColocarPeca(pecaCapturada, destino);
-                _capturadas.Remove(pecaCapturada);
+                throw new TabuleiroException("Não existe peça na posição de origem escolhida!");
             }
-            Tab.ColocarPeca(p, origem);
-
-            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
+            if (JogadorAtual != Tab.Peca(pos).CorPeca)
             {
-                DesfazerRoque(origem, destino);
+                throw new TabuleiroException("A peça de origem escolhida não é sua!");
             }
-            if (p is Peao)
+            if (!Tab.Peca(pos).ExisteMovimentosPossiveis())
             {
-                if (origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
-                {
-                    DesfazerEnPassant(p, destino);
-                }
+                throw new TabuleiroException("Não há movimentos possíveis para a peça de origem escolhida!");
             }
         }
 
-        private void DesfazerRoque(Posicao origemRei, Posicao destinoRei)
+        public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
         {
-            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = Tab.RetirarPeca(destinoTorre);
-            torre.DecrementarQteMovimentos();
-            Tab.ColocarPeca(torre, origemTorre);
-        }
-
-        private void DesfazerEnPassant(Peca peaoQueCapturou, Posicao destino)
-        {
-            Peca peaoCapturado = Tab.RetirarPeca(destino);
-            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
-            Tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
-        }
-
-        private Posicao PosicaoDoPeaoCapturado(Peca peaoQueCapturou, Posicao destino)
-        {
-            if (peaoQueCapturou.CorPeca == Cor.Branca)
+            if (!Tab.Peca(origem).MovimentoPossivel(destino))
             {
-                return new Posicao(destino.Linha + 1, destino.Coluna);
-            }
-            else
-            {
-                return new Posicao(destino.Linha - 1, destino.Coluna);
+                throw new TabuleiroException("Posição de destino inválida!");
             }
         }
-
 
         public void RealizaJogada(Posicao origem, Posicao destino)
         {
@@ -189,100 +146,122 @@ namespace xadrez
             }
         }
 
+        public Peca ExecutaMovimento(Posicao origem, Posicao destino)
+        {
+            Peca p = Tab.RetirarPeca(origem);
+            p.IncrementarQteMovimentos();
+            Peca pecaCapturada = Tab.RetirarPeca(destino);
+            Tab.ColocarPeca(p, destino);
+            if (pecaCapturada != null)
+            {
+                _capturadas.Add(pecaCapturada);
+            }
+
+            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
+            {
+                ExecutarRoque(origem, destino);
+            }
+            if (p is Peao)
+            {
+                if (origem.Coluna != destino.Coluna && pecaCapturada == null)
+                {
+                    pecaCapturada = ExecutarEnPassant(p, destino);
+                    _capturadas.Add(pecaCapturada);
+                }
+            }
+
+            return pecaCapturada;
+        }
+
+        private void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
+        {
+            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
+            Peca torre = Tab.RetirarPeca(origemTorre);
+            torre.IncrementarQteMovimentos();
+            Tab.ColocarPeca(torre, destinoTorre);
+        }
+
+        private (Posicao, Posicao) PosicoesDaTorreNoRoque(Posicao origemRei, Posicao destinoRei)
+        {
+            Posicao origemTorre, destinoTorre;
+
+            if (destinoRei.Coluna > origemRei.Coluna)
+            {
+                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 3);
+                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna + 1);
+            }
+            else
+            {
+                origemTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 4);
+                destinoTorre = new Posicao(origemRei.Linha, origemRei.Coluna - 1);
+            }
+
+            return (origemTorre, destinoTorre);
+        }
+
+        private Peca ExecutarEnPassant(Peca peaoQueCapturou, Posicao destino)
+        {
+            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
+            return Tab.RetirarPeca(posicaoPeaoCapturado);
+        }
+
+        private Posicao PosicaoDoPeaoCapturado(Peca peaoQueCapturou, Posicao destino)
+        {
+            if (peaoQueCapturou.CorPeca == Cor.Branca)
+            {
+                return new Posicao(destino.Linha + 1, destino.Coluna);
+            }
+            else
+            {
+                return new Posicao(destino.Linha - 1, destino.Coluna);
+            }
+        }
+
+        public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
+        {
+            Peca p = Tab.RetirarPeca(destino);
+            p.DecrementarQteMovimentos();
+            if (pecaCapturada != null)
+            {
+                Tab.ColocarPeca(pecaCapturada, destino);
+                _capturadas.Remove(pecaCapturada);
+            }
+            Tab.ColocarPeca(p, origem);
+
+            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
+            {
+                DesfazerRoque(origem, destino);
+            }
+            if (p is Peao)
+            {
+                if (origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
+                {
+                    DesfazerEnPassant(p, destino);
+                }
+            }
+        }
+
+        private void DesfazerRoque(Posicao origemRei, Posicao destinoRei)
+        {
+            var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
+            Peca torre = Tab.RetirarPeca(destinoTorre);
+            torre.DecrementarQteMovimentos();
+            Tab.ColocarPeca(torre, origemTorre);
+        }
+
+        private void DesfazerEnPassant(Peca peaoQueCapturou, Posicao destino)
+        {
+            Peca peaoCapturado = Tab.RetirarPeca(destino);
+            Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
+            Tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
+        }
+
         private Peca Promover(Peca peao, Posicao destino)
         {
             Tab.RetirarPeca(destino);
             Peca dama = new Dama(Tab, peao.CorPeca);
             Tab.ColocarPeca(dama, destino);
             return dama;
-        }
-
-        public void ValidarPosicaoDeOrigem(Posicao pos)
-        {
-            if (Tab.Peca(pos) == null)
-            {
-                throw new TabuleiroException("Não existe peça na posição de origem escolhida!");
-            }
-            if (JogadorAtual != Tab.Peca(pos).CorPeca)
-            {
-                throw new TabuleiroException("A peça de origem escolhida não é sua!");
-            }
-            if (!Tab.Peca(pos).ExisteMovimentosPossiveis())
-            {
-                throw new TabuleiroException("Não há movimentos possíveis para a peça de origem escolhida!");
-            }
-        }
-
-        public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
-        {
-            if (!Tab.Peca(origem).MovimentoPossivel(destino))
-            {
-                throw new TabuleiroException("Posição de destino inválida!");
-            }
-        }
-
-        private void MudaJogador()
-        {
-            if (JogadorAtual == Cor.Branca)
-            {
-                JogadorAtual = Cor.Preta;
-            }
-            else
-            {
-                JogadorAtual = Cor.Branca;
-            }
-        }
-
-        public HashSet<Peca> PecasCapturadas(Cor cor)
-        {
-            HashSet<Peca> aux = new HashSet<Peca>();
-            foreach (Peca x in _capturadas)
-            {
-                if (x.CorPeca == cor)
-                {
-                    aux.Add(x);
-                }
-            }
-            return aux;
-        }
-
-        public HashSet<Peca> PecasEmJogo(Cor cor)
-        {
-            HashSet<Peca> aux = new HashSet<Peca>();
-            foreach (Peca x in _pecas)
-            {
-                if (x.CorPeca == cor)
-                {
-                    aux.Add(x);
-                }
-            }
-            aux.ExceptWith(PecasCapturadas(cor));
-            return aux;
-        }
-
-        private Cor Adversaria(Cor cor)
-        {
-            if (cor == Cor.Branca)
-            {
-                return Cor.Preta;
-            }
-            else
-            {
-                return Cor.Branca;
-            }
-
-        }
-
-        private Peca Rei(Cor cor)
-        {
-            foreach (Peca x in PecasEmJogo(cor))
-            {
-                if (x is Rei)
-                {
-                    return x;
-                }
-            }
-            return null;
         }
 
         public bool EstaEmXeque(Cor cor)
@@ -301,6 +280,58 @@ namespace xadrez
                 }
             }
             return false;
+        }
+
+        private Peca Rei(Cor cor)
+        {
+            foreach (Peca x in PecasEmJogo(cor))
+            {
+                if (x is Rei)
+                {
+                    return x;
+                }
+            }
+            return null;
+        }
+
+        public HashSet<Peca> PecasEmJogo(Cor cor)
+        {
+            HashSet<Peca> aux = new HashSet<Peca>();
+            foreach (Peca x in _pecas)
+            {
+                if (x.CorPeca == cor)
+                {
+                    aux.Add(x);
+                }
+            }
+            aux.ExceptWith(PecasCapturadas(cor));
+            return aux;
+        }
+
+        public HashSet<Peca> PecasCapturadas(Cor cor)
+        {
+            HashSet<Peca> aux = new HashSet<Peca>();
+            foreach (Peca x in _capturadas)
+            {
+                if (x.CorPeca == cor)
+                {
+                    aux.Add(x);
+                }
+            }
+            return aux;
+        }
+
+        private Cor Adversaria(Cor cor)
+        {
+            if (cor == Cor.Branca)
+            {
+                return Cor.Preta;
+            }
+            else
+            {
+                return Cor.Branca;
+            }
+
         }
 
         public bool TesteXequemate(Cor cor)
@@ -331,49 +362,16 @@ namespace xadrez
 
         }
 
-        public void ColocarNovaPeca(char coluna, int linha, Peca peca)
+        private void MudaJogador()
         {
-            Tab.ColocarPeca(peca, new PosicaoXadrez(coluna, linha).ToPosicao());
-            _pecas.Add(peca);
+            if (JogadorAtual == Cor.Branca)
+            {
+                JogadorAtual = Cor.Preta;
+            }
+            else
+            {
+                JogadorAtual = Cor.Branca;
+            }
         }
-
-        private void ColocarPecas()
-        {
-            ColocarNovaPeca('a', 1, new Torre(Tab, Cor.Branca));
-            ColocarNovaPeca('b', 1, new Cavalo(Tab, Cor.Branca));
-            ColocarNovaPeca('c', 1, new Bispo(Tab, Cor.Branca));
-            ColocarNovaPeca('d', 1, new Dama(Tab, Cor.Branca));
-            ColocarNovaPeca('e', 1, new Rei(Tab, Cor.Branca, this));
-            ColocarNovaPeca('f', 1, new Bispo(Tab, Cor.Branca));
-            ColocarNovaPeca('g', 1, new Cavalo(Tab, Cor.Branca));
-            ColocarNovaPeca('h', 1, new Torre(Tab, Cor.Branca));
-            ColocarNovaPeca('a', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('b', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('c', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('d', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('e', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('f', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('g', 2, new Peao(Tab, Cor.Branca, this));
-            ColocarNovaPeca('h', 2, new Peao(Tab, Cor.Branca, this));
-
-            ColocarNovaPeca('a', 8, new Torre(Tab, Cor.Preta));
-            ColocarNovaPeca('b', 8, new Cavalo(Tab, Cor.Preta));
-            ColocarNovaPeca('c', 8, new Bispo(Tab, Cor.Preta));
-            ColocarNovaPeca('d', 8, new Dama(Tab, Cor.Preta));
-            ColocarNovaPeca('e', 8, new Rei(Tab, Cor.Preta, this));
-            ColocarNovaPeca('f', 8, new Bispo(Tab, Cor.Preta));
-            ColocarNovaPeca('g', 8, new Cavalo(Tab, Cor.Preta));
-            ColocarNovaPeca('h', 8, new Torre(Tab, Cor.Preta));
-            ColocarNovaPeca('a', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('b', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('c', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('d', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('e', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('f', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('g', 7, new Peao(Tab, Cor.Preta, this));
-            ColocarNovaPeca('h', 7, new Peao(Tab, Cor.Preta, this));
-
-        }
-
     }
 }

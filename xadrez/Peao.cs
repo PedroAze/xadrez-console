@@ -5,6 +5,7 @@ namespace xadrez
     internal class Peao : Peca
     {
         private PartidaDeXadrez _partida;
+
         public Peao(Tabuleiro tab, Cor cor, PartidaDeXadrez partida) : base(tab, cor)
         {
             _partida = partida;
@@ -13,17 +14,6 @@ namespace xadrez
         public override string ToString()
         {
             return "P";
-        }
-
-        private bool ExisteInimigo(Posicao pos)
-        {
-            Peca p = Tab.Peca(pos);
-            return p != null && p.CorPeca != CorPeca;
-        }
-
-        private bool Livre(Posicao pos)
-        {
-            return Tab.Peca(pos) == null;
         }
 
         public override bool[,] MovimentosPossiveis()
@@ -109,6 +99,17 @@ namespace xadrez
             }
             return mat;
 
+        }
+
+        private bool Livre(Posicao pos)
+        {
+            return Tab.Peca(pos) == null;
+        }
+
+        private bool ExisteInimigo(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p != null && p.CorPeca != CorPeca;
         }
     }
 }

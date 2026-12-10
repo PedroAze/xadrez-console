@@ -13,12 +13,6 @@ namespace xadrez
             return "T";
         }
 
-        private bool PodeMover(Posicao pos)
-        {
-            Peca p = Tab.Peca(pos);
-            return p == null || p.CorPeca != CorPeca;
-        }
-
         public override bool[,] MovimentosPossiveis()
         {
             bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
@@ -71,6 +65,12 @@ namespace xadrez
             }
 
             return mat;
+        }
+
+        private bool PodeMover(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p == null || p.CorPeca != CorPeca;
         }
     }
 }

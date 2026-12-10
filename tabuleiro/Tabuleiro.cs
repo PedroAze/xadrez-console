@@ -23,13 +23,6 @@
             return _pecas[pos.Linha, pos.Coluna];
         }
 
-        public bool ExistePeca(Posicao pos)
-        {
-            ValidarPosicao(pos);
-            return Peca(pos) != null;
-
-        }
-
         public void ColocarPeca(Peca p, Posicao pos)
         {
             if (ExistePeca(pos))
@@ -55,13 +48,11 @@
             }
         }
 
-        public bool PosicaoValida(Posicao pos)
+        public bool ExistePeca(Posicao pos)
         {
-            if (pos.Linha < 0 || pos.Linha >= Linhas || pos.Coluna < 0 || pos.Coluna >= Colunas)
-            {
-                return false;
-            }
-            return true;
+            ValidarPosicao(pos);
+            return Peca(pos) != null;
+
         }
 
         public void ValidarPosicao(Posicao pos)
@@ -70,6 +61,15 @@
             {
                 throw new TabuleiroException("Posição inválida!");
             }
+        }
+
+        public bool PosicaoValida(Posicao pos)
+        {
+            if (pos.Linha < 0 || pos.Linha >= Linhas || pos.Coluna < 0 || pos.Coluna >= Colunas)
+            {
+                return false;
+            }
+            return true;
         }
     }
 }
