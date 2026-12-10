@@ -11,6 +11,11 @@ namespace xadrez
             _tab = tab;
         }
 
+        public static bool EhRoque(Peca peca, Posicao origem, Posicao destino)
+        {
+            return peca is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2;
+        }
+
         public void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
         {
             var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);

@@ -158,7 +158,7 @@ namespace xadrez
                 _capturadas.Add(pecaCapturada);
             }
 
-            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
+            if (JogadasEspeciais.EhRoque(p, origem, destino))
             {
                 _jogadasEspeciais.ExecutarRoque(origem, destino);
             }
@@ -185,7 +185,7 @@ namespace xadrez
             }
             Tab.ColocarPeca(p, origem);
 
-            if (p is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2)
+            if (JogadasEspeciais.EhRoque(p, origem, destino))
             {
                 _jogadasEspeciais.DesfazerRoque(origem, destino);
             }
