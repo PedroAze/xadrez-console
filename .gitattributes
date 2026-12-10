@@ -1,0 +1,11 @@
+# Deixa o Git detectar o que é texto e normalizar o fim de linha:
+# no repositório tudo fica LF; na cópia de trabalho, o padrão da máquina.
+* text=auto
+
+# Arquivos do projeto .NET sempre com CRLF na cópia de trabalho,
+# que é o que o Visual Studio usa no Windows.
+*.cs     text eol=crlf
+*.csproj text eol=crlf
+*.sln    text eol=crlf
+*.slnx   text eol=crlf
+*.md     text eol=crlf
