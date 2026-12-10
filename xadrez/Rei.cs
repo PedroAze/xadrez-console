@@ -4,10 +4,10 @@ namespace xadrez
 {
     class Rei : Peca
     {
-        private PartidaDeXadrez partidaDeXadrez;
+        private PartidaDeXadrez _partida;
         public Rei(Tabuleiro tab, Cor cor, PartidaDeXadrez partida) : base(tab, cor)
         {
-            partidaDeXadrez = partida;
+            _partida = partida;
         }
 
         public override string ToString()
@@ -83,7 +83,7 @@ namespace xadrez
             }
 
             // #JogadaEspecial roque
-            if (QteMovimentos == 0 && !partidaDeXadrez.Xeque)
+            if (QteMovimentos == 0 && !_partida.Xeque)
             {   //#JogadaEspecial roque pequeno
                 Posicao posT1 = new Posicao(Posicao.Linha, Posicao.Coluna + 3);
                 if (TesteTorreParaRoque(posT1))
