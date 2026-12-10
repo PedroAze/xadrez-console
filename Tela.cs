@@ -115,7 +115,7 @@ namespace xadrez_console
             }
             else
             {
-                if (peca.Cor == Cor.Branca)
+                if (peca.CorPeca == Cor.Branca)
                 {
                     Console.Write(peca);
                 }

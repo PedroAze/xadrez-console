@@ -62,7 +62,7 @@ namespace xadrez
                 if (origem.Coluna != destino.Coluna && pecaCapturada == null)
                 {
                     Posicao posicaoPeaoCapturado;
-                    if (p.Cor == Cor.Branca)
+                    if (p.CorPeca == Cor.Branca)
                     {
                         posicaoPeaoCapturado = new Posicao(destino.Linha + 1, destino.Coluna);
                     }
@@ -114,7 +114,7 @@ namespace xadrez
                 {
                     Peca peao = Tab.RetirarPeca(destino);
                     Posicao posicaoPeaoCapturado;
-                    if (p.Cor == Cor.Branca)
+                    if (p.CorPeca == Cor.Branca)
                     {
                         posicaoPeaoCapturado = new Posicao(3, destino.Coluna);
                     }
@@ -140,11 +140,11 @@ namespace xadrez
             //#JogadaEspecial promocao
             if (p is Peao)
             {
-                if ((p.Cor == Cor.Branca && destino.Linha == 0) || (p.Cor == Cor.Preta && destino.Linha == 7))
+                if ((p.CorPeca == Cor.Branca && destino.Linha == 0) || (p.CorPeca == Cor.Preta && destino.Linha == 7))
                 {
                     p = Tab.RetirarPeca(destino);
                     _pecas.Remove(p);
-                    Peca dama = new Dama(Tab, p.Cor);
+                    Peca dama = new Dama(Tab, p.CorPeca);
                     Tab.ColocarPeca(dama, destino);
                     _pecas.Add(dama);
                 }
@@ -186,7 +186,7 @@ namespace xadrez
             {
                 throw new TabuleiroException("Não existe peça na posição de origem escolhida!");
             }
-            if (JogadorAtual != Tab.Peca(pos).Cor)
+            if (JogadorAtual != Tab.Peca(pos).CorPeca)
             {
                 throw new TabuleiroException("A peça de origem escolhida não é sua!");
             }
@@ -221,7 +221,7 @@ namespace xadrez
             HashSet<Peca> aux = new HashSet<Peca>();
             foreach (Peca x in _capturadas)
             {
-                if (x.Cor == cor)
+                if (x.CorPeca == cor)
                 {
                     aux.Add(x);
                 }
@@ -234,7 +234,7 @@ namespace xadrez
             HashSet<Peca> aux = new HashSet<Peca>();
             foreach (Peca x in _pecas)
             {
-                if (x.Cor == cor)
+                if (x.CorPeca == cor)
                 {
                     aux.Add(x);
                 }
@@ -278,7 +278,7 @@ namespace xadrez
             foreach (Peca x in PecasEmJogo(Adversaria(cor)))
             {
                 bool[,] mat = x.MovimentosPossiveis();
-                if (mat[rei.Posicao.Linha, rei.Posicao.Coluna])
+                if (mat[rei.PosicaoPeca.Linha, rei.PosicaoPeca.Coluna])
                 {
                     return true;
                 }
@@ -299,7 +299,7 @@ namespace xadrez
                     for (int j = 0; j < Tab.Colunas; j++)
                         if (mat[i, j])
                         {
-                            Posicao origem = x.Posicao;
+                            Posicao origem = x.PosicaoPeca;
                             Posicao destino = new Posicao(i, j);
                             Peca pecaCapturada = ExecutaMovimento(origem, destino);
                             bool testeXeque = EstaEmXeque(cor);

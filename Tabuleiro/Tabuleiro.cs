@@ -37,7 +37,7 @@
                 throw new TabuleiroException("Já existe uma peça nessa posição!");
             }
             _pecas[pos.Linha, pos.Coluna] = p;
-            p.Posicao = pos;
+            p.DefinirPosicao(pos);
         }
 
         public Peca RetirarPeca(Posicao pos)
@@ -49,7 +49,7 @@
             else
             {
                 Peca aux = Peca(pos);
-                aux.Posicao = null;
+                aux.DefinirPosicao(null);
                 _pecas[pos.Linha, pos.Coluna] = null;
                 return aux;
             }

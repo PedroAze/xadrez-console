@@ -2,18 +2,24 @@
 {
     abstract class Peca
     {
-        public Posicao Posicao { get; set; }
-        public Cor Cor { get; set; }
+        public Posicao PosicaoPeca { get; protected set; }
+        public Cor CorPeca { get; protected set; }
         public int QteMovimentos { get; protected set; }
         public Tabuleiro Tab { get; protected set; }
 
         public Peca(Tabuleiro tab, Cor cor)
         {
-            Posicao = null;
+            PosicaoPeca = null;
             Tab = tab;
-            Cor = cor;
+            CorPeca = cor;
             QteMovimentos = 0;
         }
+
+        internal void DefinirPosicao(Posicao pos)
+        {
+            PosicaoPeca = pos;
+        }
+
         public void IncrementarQteMovimentos()
         {
             QteMovimentos++;

@@ -15,7 +15,7 @@ namespace xadrez
         private bool PodeMover(Posicao pos)
         {
             Peca p = Tab.Peca(pos);
-            return p == null || p.Cor != Cor;
+            return p == null || p.CorPeca != CorPeca;
         }
         public override bool[,] MovimentosPossiveis()
         {
@@ -24,44 +24,44 @@ namespace xadrez
             Posicao pos = new Posicao(0, 0);
 
             //NO
-            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna -1);
+            pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna -1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
-                if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
+                if (Tab.Peca(pos) != null && Tab.Peca(pos).CorPeca != CorPeca)
                 {
                     break;
                 }
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna - 1);
             }
             //NE
-            pos.DefinirValores(Posicao.Linha - 1, Posicao.Coluna + 1);
+            pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
-                if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
+                if (Tab.Peca(pos) != null && Tab.Peca(pos).CorPeca != CorPeca)
                 {
                     break;
                 }
                 pos.DefinirValores(pos.Linha - 1, pos.Coluna + 1);
             }
             //SE
-            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna + 1);
+            pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
-                if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
+                if (Tab.Peca(pos) != null && Tab.Peca(pos).CorPeca != CorPeca)
                 {
                     break;
                 }
                 pos.DefinirValores(pos.Linha + 1, pos.Coluna + 1);
             }
             //SO
-            pos.DefinirValores(Posicao.Linha + 1, Posicao.Coluna - 1);
+            pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
-                if (Tab.Peca(pos) != null && Tab.Peca(pos).Cor != Cor)
+                if (Tab.Peca(pos) != null && Tab.Peca(pos).CorPeca != CorPeca)
                 {
                     break;
                 }
