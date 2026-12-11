@@ -84,6 +84,29 @@ namespace xadrez_console.Tests
         }
 
         [Fact]
+        public void ValidarPosicaoDeDestino_RoquePequenoComReiPassandoPorCasaAtacada_LancaExcecao()
+        {
+            Jogar("e2", "e4"); Jogar("b7", "b6");
+            Jogar("g1", "f3"); Jogar("c8", "a6");
+            Jogar("g2", "g3"); Jogar("a7", "a5");
+            Jogar("f1", "h3"); Jogar("a5", "a4");
+
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("g1")));
+        }
+
+        [Fact]
+        public void ValidarPosicaoDeDestino_RoqueGrandeComReiPassandoPorCasaAtacada_LancaExcecao()
+        {
+            Jogar("e2", "e4"); Jogar("d7", "d6");
+            Jogar("b1", "c3"); Jogar("c8", "g4");
+            Jogar("d2", "d3"); Jogar("a7", "a6");
+            Jogar("c1", "e3"); Jogar("a6", "a5");
+            Jogar("d1", "d2"); Jogar("a5", "a4");
+
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("c1")));
+        }
+
+        [Fact]
         public void RealizaJogada_MateDoLouco_TerminaAPartidaComPretasVencendo()
         {
             Jogar("f2", "f3"); Jogar("e7", "e5");
