@@ -24,22 +24,22 @@ namespace xadrez
 
             if (CorPeca == Cor.Branca)
             {
-                pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna);
+                pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha - 2, PosicaoPeca.Coluna);
+                pos = new Posicao(PosicaoPeca.Linha - 2, PosicaoPeca.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos) && QteMovimentos == 0)
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 1);
+                pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
+                pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
@@ -62,22 +62,22 @@ namespace xadrez
             }
             else
             {
-                pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna);
+                pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha + 2, PosicaoPeca.Coluna);
+                pos = new Posicao(PosicaoPeca.Linha + 2, PosicaoPeca.Coluna);
                 if (Tab.PosicaoValida(pos) && Livre(pos) && QteMovimentos == 0)
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
+                pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
                 }
-                pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
+                pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
                 if (Tab.PosicaoValida(pos) && ExisteInimigo(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;

@@ -20,10 +20,8 @@ namespace xadrez
         {
             return peca is Peao
                 && vulneravel != null
-                && casaAlvo != null
                 && peca.CorPeca != vulneravel.CorPeca
-                && destino.Linha == casaAlvo.Linha
-                && destino.Coluna == casaAlvo.Coluna;
+                && destino == casaAlvo;
         }
 
         public static Posicao CasaAlvoEnPassant(Posicao origemPeao, Posicao destinoPeao)

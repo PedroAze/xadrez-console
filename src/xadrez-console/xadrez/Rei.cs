@@ -63,49 +63,49 @@ namespace xadrez
             Posicao pos = new Posicao(0, 0);
 
             //ACIMA
-            pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna);
+            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //NE
-            pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
+            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //DIREITA
-            pos.DefinirValores(PosicaoPeca.Linha, PosicaoPeca.Coluna + 1);
+            pos = new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna + 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //SE
-            pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
+            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //ABAIXO
-            pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna);
+            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //SO
-            pos.DefinirValores(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
+            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //ESQUERDA
-            pos.DefinirValores(PosicaoPeca.Linha, PosicaoPeca.Coluna - 1);
+            pos = new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna - 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
             }
             //NO
-            pos.DefinirValores(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 1);
+            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 1);
             if (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
