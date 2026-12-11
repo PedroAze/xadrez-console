@@ -41,6 +41,37 @@ namespace xadrez_console.Tests
             Assert.Equal(new[] { "d2", "d3", "e2", "f3", "g4", "h5" }, movimentos);
         }
 
+        [Fact]
+        public void Cavalo_NoCentro_SaltaParaAsOitoCasasEmL()
+        {
+            Jogar("b1", "c3"); Jogar("a7", "a6");
+            Jogar("c3", "d5"); Jogar("a6", "a5");
+
+            string[] movimentos = MovimentosDe("d5");
+
+            Assert.Equal(new[] { "b4", "b6", "c3", "c7", "e3", "e7", "f4", "f6" }, movimentos);
+        }
+
+        [Fact]
+        public void Cavalo_NaoSaltaParaCasaDaPropriaPeca()
+        {
+            string[] movimentos = MovimentosDe("b1");
+
+            Assert.Equal(new[] { "a3", "c3" }, movimentos);
+        }
+
+        [Fact]
+        public void Rei_AndaUmaCasaEmQualquerDirecaoMenosOndeTemPecaPropria()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("e1", "e2"); Jogar("a6", "a5");
+            Jogar("e2", "e3"); Jogar("a5", "a4");
+
+            string[] movimentos = MovimentosDe("e3");
+
+            Assert.Equal(new[] { "d3", "d4", "e2", "f3", "f4" }, movimentos);
+        }
+
         private string[] MovimentosDe(string casa)
         {
             bool[,] mat = _partida.Tab.Peca(Posicao(casa)).MovimentosPossiveis();
