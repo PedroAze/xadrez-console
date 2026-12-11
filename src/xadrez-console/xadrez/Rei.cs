@@ -114,12 +114,6 @@ namespace xadrez
             return mat;
         }
 
-        private bool PodeMover(Posicao pos)
-        {
-            Peca p = Tab.Peca(pos);
-            return p == null || p.CorPeca != CorPeca;
-        }
-
         private bool TesteTorreParaRoque(Posicao pos)
         {
             Peca p = Tab.Peca(pos);

@@ -59,5 +59,35 @@
         {
             return MovimentosPossiveis();
         }
+
+        protected bool[,] MovimentosDeslizando(IEnumerable<(int Linha, int Coluna)> direcoes)
+        {
+            bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
+            foreach (var passo in direcoes)
+            {
+                MarcarCasasAteBloquear(mat, passo.Linha, passo.Coluna);
+            }
+            return mat;
+        }
+
+        private void MarcarCasasAteBloquear(bool[,] mat, int passoLinha, int passoColuna)
+        {
+            Posicao pos = new Posicao(PosicaoPeca.Linha + passoLinha, PosicaoPeca.Coluna + passoColuna);
+            while (Tab.PosicaoValida(pos) && PodeMover(pos))
+            {
+                mat[pos.Linha, pos.Coluna] = true;
+                if (Tab.ExistePeca(pos))
+                {
+                    break;
+                }
+                pos = new Posicao(pos.Linha + passoLinha, pos.Coluna + passoColuna);
+            }
+        }
+
+        protected bool PodeMover(Posicao pos)
+        {
+            Peca p = Tab.Peca(pos);
+            return p == null || p.CorPeca != CorPeca;
+        }
     }
 }
