@@ -138,8 +138,12 @@ namespace xadrez
                 MudaJogador();
             }
 
-            // #JogadaEspecial en passant
-            if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
+            AtualizarVulneravelEnPassant(p, origem, destino);
+        }
+
+        private void AtualizarVulneravelEnPassant(Peca p, Posicao origem, Posicao destino)
+        {
+            if (p is Peao && Math.Abs(destino.Linha - origem.Linha) == 2)
             {
                 VulneravelEnPassant = p;
                 CasaAlvoEnPassant = JogadasEspeciais.CasaAlvoEnPassant(origem, destino);
