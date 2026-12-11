@@ -107,6 +107,26 @@ namespace xadrez_console.Tests
         }
 
         [Fact]
+        public void PeaoPreto_ComPecaNaCasaDaFrente_NaoPulaPorCimaNoAvancoDuplo()
+        {
+            Jogar("g1", "f3"); Jogar("a7", "a6");
+            Jogar("f3", "d4"); Jogar("a6", "a5");
+            Jogar("d4", "e6"); Jogar("a5", "a4");
+
+            Assert.Empty(MovimentosDe("e7"));
+        }
+
+        [Fact]
+        public void PeaoBranco_ComPecaNaCasaDaFrente_NaoPulaPorCimaNoAvancoDuplo()
+        {
+            Jogar("a2", "a3"); Jogar("g8", "f6");
+            Jogar("a3", "a4"); Jogar("f6", "d5");
+            Jogar("h2", "h3"); Jogar("d5", "e3");
+
+            Assert.Empty(MovimentosDe("e2"));
+        }
+
+        [Fact]
         public void Peao_AoLadoDePeaoQueNaoEstaVulneravel_NaoCapturaEnPassant()
         {
             Jogar("e2", "e4"); Jogar("d7", "d6");
