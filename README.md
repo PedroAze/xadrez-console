@@ -85,14 +85,30 @@ turn.
 The fix followed a test-first workflow: open the issue, commit a test that
 fails because of the bug, and then commit the fix.
 
+## Design decision: attacked squares are not possible moves
+
+Castling is illegal if the king passes through an attacked square
+([issue #2](https://github.com/PedroAze/xadrez-console/issues/2)). To check
+that, the match needs to ask "is this square attacked?", and a piece's
+*possible moves* are not the same as the squares it *attacks*:
+
+- a **pawn** moves straight ahead but attacks diagonally, even an empty square;
+- a **king** can castle, but castling never attacks anything. Counting it as an
+  attack would also make the two kings ask about each other's moves without end.
+
+So `Peca` has a `CasasAtacadas()` (attacked squares) method that defaults to the
+possible moves, and the pawn and the king override it. Both the check detection
+and the castling rule use it.
+
 ## Tests
 
-17 xUnit tests in two levels:
+22 xUnit tests:
 
 | File | What it covers |
 |---|---|
 | `JogadasEspeciaisTests` | the "is castling?" / "is en passant?" rules in isolation |
-| `PartidaDeXadrezTests` | real move sequences: en passant, the bug above, castling (executed and rejected), checkmate (Fool's Mate, Scholar's Mate) and a check that is *not* mate |
+| `CasasAtacadasTests` | attacked squares vs. possible moves for pawns and kings |
+| `PartidaDeXadrezTests` | real move sequences: en passant, the bug above, castling (executed, rejected, and through an attacked square), checkmate (Fool's Mate, Scholar's Mate) and a check that is *not* mate |
 
 Each test was validated by breaking the production code on purpose and checking
 that the test fails.
@@ -115,8 +131,6 @@ history:
 
 ## Known limitations
 
-- Castling does not check whether the king **passes through** an attacked square
-  (only whether it starts or ends in check).
 - Promotion is always to a queen.
 - No draw rules (stalemate, threefold repetition, 50-move rule).
 

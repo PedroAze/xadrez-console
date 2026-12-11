@@ -100,6 +100,22 @@ namespace xadrez
             return mat;
         }
 
+        public override bool[,] CasasAtacadas()
+        {
+            bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
+            int sentido = CorPeca == Cor.Branca ? -1 : 1;
+
+            foreach (int lado in new[] { -1, 1 })
+            {
+                Posicao diagonal = new Posicao(PosicaoPeca.Linha + sentido, PosicaoPeca.Coluna + lado);
+                if (Tab.PosicaoValida(diagonal))
+                {
+                    mat[diagonal.Linha, diagonal.Coluna] = true;
+                }
+            }
+            return mat;
+        }
+
         private bool Livre(Posicao pos)
         {
             return Tab.Peca(pos) == null;

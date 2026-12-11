@@ -52,5 +52,12 @@
         }
 
         public abstract bool[,] MovimentosPossiveis();
+
+        // Casas que a peça ameaça, mesmo vazias. Para quase todas as peças,
+        // é o mesmo que os movimentos possíveis; o peão e o rei sobrescrevem.
+        public virtual bool[,] CasasAtacadas()
+        {
+            return MovimentosPossiveis();
+        }
     }
 }

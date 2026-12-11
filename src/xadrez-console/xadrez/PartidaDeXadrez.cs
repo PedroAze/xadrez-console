@@ -208,10 +208,14 @@ namespace xadrez
             {
                 throw new TabuleiroException($"Não tem rei da cor {cor} no tabuleiro!");
             }
+            return CasaAtacadaPeloAdversario(rei.PosicaoPeca, cor);
+        }
+
+        public bool CasaAtacadaPeloAdversario(Posicao casa, Cor cor)
+        {
             foreach (Peca x in PecasEmJogo(Adversaria(cor)))
             {
-                bool[,] mat = x.MovimentosPossiveis();
-                if (mat[rei.PosicaoPeca.Linha, rei.PosicaoPeca.Coluna])
+                if (x.CasasAtacadas()[casa.Linha, casa.Coluna])
                 {
                     return true;
                 }
