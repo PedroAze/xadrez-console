@@ -81,6 +81,17 @@ namespace xadrez_console.Tests
         }
 
         [Fact]
+        public void EhEnPassant_PecaQueNaoEPeaoVaiParaCasaAlvo_RetornaFalso()
+        {
+            Peca cavaloBranco = PecaEm('b', 1);
+            Peca peaoPreto = PecaEm('d', 7);
+
+            bool resultado = JogadasEspeciais.EhEnPassant(cavaloBranco, Posicao('d', 6), peaoPreto, Posicao('d', 6));
+
+            Assert.False(resultado);
+        }
+
+        [Fact]
         public void EhEnPassant_SemCasaAlvo_RetornaFalso()
         {
             Peca peaoBranco = PecaEm('e', 2);
