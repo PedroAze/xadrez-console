@@ -83,6 +83,48 @@ namespace xadrez_console.Tests
             Assert.Equal(0, torre.QteMovimentos);
         }
 
+        [Fact]
+        public void RealizaJogada_MateDoLouco_TerminaAPartidaComPretasVencendo()
+        {
+            Jogar("f2", "f3"); Jogar("e7", "e5");
+            Jogar("g2", "g4");
+
+            Jogar("d8", "h4");
+
+            Assert.True(_partida.Xeque);
+            Assert.True(_partida.Terminada);
+            Assert.Equal(Cor.Preta, _partida.JogadorAtual);
+        }
+
+        [Fact]
+        public void RealizaJogada_MatePastor_TerminaAPartidaComBrancasVencendo()
+        {
+            Jogar("e2", "e4"); Jogar("e7", "e5");
+            Jogar("f1", "c4"); Jogar("b8", "c6");
+            Jogar("d1", "h5"); Jogar("g8", "f6");
+
+            Jogar("h5", "f7");
+
+            Assert.True(_partida.Xeque);
+            Assert.True(_partida.Terminada);
+            Assert.Equal(Cor.Branca, _partida.JogadorAtual);
+        }
+
+        [Fact]
+        public void RealizaJogada_XequeComDefesa_NaoTerminaAPartidaENaoAlteraOTabuleiro()
+        {
+            Jogar("e2", "e4"); Jogar("f7", "f6");
+
+            Jogar("d1", "h5");
+
+            Assert.True(_partida.Xeque);
+            Assert.False(_partida.Terminada);
+            Assert.Equal(Cor.Preta, _partida.JogadorAtual);
+            Assert.Equal(16, _partida.PecasEmJogo(Cor.Preta).Count);
+            Assert.IsType<Rei>(PecaEm("e8"));
+            Assert.IsType<Peao>(PecaEm("g7"));
+        }
+
         private void Jogar(string origem, string destino)
         {
             _partida.RealizaJogada(Posicao(origem), Posicao(destino));
