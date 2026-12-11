@@ -34,6 +34,55 @@ namespace xadrez_console.Tests
             Assert.Null(PecaEm("e5"));
         }
 
+        [Fact]
+        public void RealizaJogada_RoquePequeno_TorrePulaParaOLadoDoRei()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("g1", "f3"); Jogar("a6", "a5");
+            Jogar("f1", "e2"); Jogar("a5", "a4");
+
+            Jogar("e1", "g1");
+
+            Assert.IsType<Rei>(PecaEm("g1"));
+            Assert.IsType<Torre>(PecaEm("f1"));
+            Assert.Null(PecaEm("h1"));
+        }
+
+        [Fact]
+        public void RealizaJogada_RoqueGrande_TorrePulaParaOLadoDoRei()
+        {
+            Jogar("d2", "d4"); Jogar("a7", "a6");
+            Jogar("b1", "c3"); Jogar("a6", "a5");
+            Jogar("c1", "f4"); Jogar("a5", "a4");
+            Jogar("d1", "d2"); Jogar("h7", "h6");
+
+            Jogar("e1", "c1");
+
+            Assert.IsType<Rei>(PecaEm("c1"));
+            Assert.IsType<Torre>(PecaEm("d1"));
+            Assert.Null(PecaEm("a1"));
+        }
+
+        [Fact]
+        public void RealizaJogada_RoqueRecusadoPorXeque_DevolveReiETorreSemContarMovimento()
+        {
+            Jogar("e2", "e4"); Jogar("e7", "e5");
+            Jogar("g1", "h3"); Jogar("f8", "c5");
+            Jogar("f1", "e2"); Jogar("d7", "d6");
+            Jogar("f2", "f4"); Jogar("a7", "a6");
+
+            Assert.Throws<TabuleiroException>(() => Jogar("e1", "g1"));
+
+            Peca rei = PecaEm("e1");
+            Peca torre = PecaEm("h1");
+            Assert.IsType<Rei>(rei);
+            Assert.IsType<Torre>(torre);
+            Assert.Null(PecaEm("f1"));
+            Assert.Null(PecaEm("g1"));
+            Assert.Equal(0, rei.QteMovimentos);
+            Assert.Equal(0, torre.QteMovimentos);
+        }
+
         private void Jogar(string origem, string destino)
         {
             _partida.RealizaJogada(Posicao(origem), Posicao(destino));
