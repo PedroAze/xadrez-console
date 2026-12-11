@@ -8,4 +8,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- As classes do jogo são internal; isto deixa só o projeto de testes enxergá-las. -->
+    <InternalsVisibleTo Include="xadrez-console.Tests" />
+  </ItemGroup>
+
 </Project>

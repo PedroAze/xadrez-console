@@ -1,3 +1,8 @@
 <Solution>
-  <Project Path="src/xadrez-console/xadrez-console.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/xadrez-console/xadrez-console.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/xadrez-console.Tests/xadrez-console.Tests.csproj" />
+  </Folder>
 </Solution>
