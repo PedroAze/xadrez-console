@@ -107,6 +107,52 @@ namespace xadrez_console.Tests
         }
 
         [Fact]
+        public void ValidarPosicaoDeDestino_RoqueGrandeComPecaEntreReiETorre_LancaExcecao()
+        {
+            Jogar("d2", "d4"); Jogar("a7", "a6");
+            Jogar("c1", "f4"); Jogar("a6", "a5");
+            Jogar("d1", "d2"); Jogar("a5", "a4");
+
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("c1")));
+        }
+
+        [Fact]
+        public void ValidarPosicaoDeDestino_RoqueComReiQueJaSeMoveu_LancaExcecao()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("g1", "f3"); Jogar("a6", "a5");
+            Jogar("f1", "e2"); Jogar("a5", "a4");
+            Jogar("e1", "f1"); Jogar("h7", "h6");
+            Jogar("f1", "e1"); Jogar("h6", "h5");
+
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("g1")));
+        }
+
+        [Fact]
+        public void ValidarPosicaoDeDestino_RoqueComTorreQueJaSeMoveu_LancaExcecao()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("g1", "f3"); Jogar("a6", "a5");
+            Jogar("f1", "e2"); Jogar("a5", "a4");
+            Jogar("h1", "g1"); Jogar("h7", "h6");
+            Jogar("g1", "h1"); Jogar("h6", "h5");
+
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("g1")));
+        }
+
+        [Fact]
+        public void ValidarPosicaoDeDestino_RoqueComReiEmXeque_LancaExcecao()
+        {
+            Jogar("e2", "e4"); Jogar("e7", "e5");
+            Jogar("g1", "f3"); Jogar("a7", "a6");
+            Jogar("f1", "c4"); Jogar("a6", "a5");
+            Jogar("d2", "d3"); Jogar("f8", "b4");
+
+            Assert.True(_partida.Xeque);
+            Assert.Throws<TabuleiroException>(() => _partida.ValidarPosicaoDeDestino(Posicao("e1"), Posicao("g1")));
+        }
+
+        [Fact]
         public void RealizaJogada_MateDoLouco_TerminaAPartidaComPretasVencendo()
         {
             Jogar("f2", "f3"); Jogar("e7", "e5");
