@@ -48,10 +48,12 @@ namespace xadrez
         private void MarcarAvancos(bool[,] mat)
         {
             Posicao umaCasa = Frente(1);
-            if (Tab.PosicaoValida(umaCasa) && Livre(umaCasa))
+            if (!Tab.PosicaoValida(umaCasa) || !Livre(umaCasa))
             {
-                mat[umaCasa.Linha, umaCasa.Coluna] = true;
+                return;
             }
+            mat[umaCasa.Linha, umaCasa.Coluna] = true;
+
             Posicao duasCasas = Frente(2);
             if (QteMovimentos == 0 && Tab.PosicaoValida(duasCasas) && Livre(duasCasas))
             {
