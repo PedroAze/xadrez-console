@@ -14,6 +14,7 @@ namespace xadrez
         private readonly JogadasEspeciais _jogadasEspeciais;
         public bool Xeque { get; private set; }
         public Peca VulneravelEnPassant { get; private set; }
+        public Posicao? CasaAlvoEnPassant { get; private set; }
 
         public PartidaDeXadrez()
         {
@@ -24,6 +25,7 @@ namespace xadrez
             Terminada = false;
             Xeque = false;
             VulneravelEnPassant = null;
+            CasaAlvoEnPassant = null;
             _pecas = new HashSet<Peca>();
             _capturadas = new HashSet<Peca>();
             ColocarPecas();
@@ -140,10 +142,12 @@ namespace xadrez
             if (p is Peao && (destino.Linha == origem.Linha - 2 || destino.Linha == origem.Linha + 2))
             {
                 VulneravelEnPassant = p;
+                CasaAlvoEnPassant = JogadasEspeciais.CasaAlvoEnPassant(origem, destino);
             }
             else
             {
                 VulneravelEnPassant = null;
+                CasaAlvoEnPassant = null;
             }
         }
 
@@ -162,13 +166,10 @@ namespace xadrez
             {
                 _jogadasEspeciais.ExecutarRoque(origem, destino);
             }
-            if (p is Peao)
+            if (EhEnPassant(p, destino))
             {
-                if (origem.Coluna != destino.Coluna && pecaCapturada == null)
-                {
-                    pecaCapturada = _jogadasEspeciais.ExecutarEnPassant(p, destino);
-                    _capturadas.Add(pecaCapturada);
-                }
+                pecaCapturada = _jogadasEspeciais.ExecutarEnPassant(p, destino);
+                _capturadas.Add(pecaCapturada);
             }
 
             return pecaCapturada;
@@ -189,13 +190,15 @@ namespace xadrez
             {
                 _jogadasEspeciais.DesfazerRoque(origem, destino);
             }
-            if (p is Peao)
+            if (EhEnPassant(p, destino))
             {
-                if (origem.Coluna != destino.Coluna && pecaCapturada == VulneravelEnPassant)
-                {
-                    _jogadasEspeciais.DesfazerEnPassant(p, destino);
-                }
+                _jogadasEspeciais.DesfazerEnPassant(p, destino);
             }
+        }
+
+        private bool EhEnPassant(Peca peca, Posicao destino)
+        {
+            return JogadasEspeciais.EhEnPassant(peca, destino, VulneravelEnPassant, CasaAlvoEnPassant);
         }
 
         public bool EstaEmXeque(Cor cor)

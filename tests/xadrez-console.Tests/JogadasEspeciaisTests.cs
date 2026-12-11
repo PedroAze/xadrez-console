@@ -47,6 +47,49 @@ namespace xadrez_console.Tests
             Assert.False(resultado);
         }
 
+        [Fact]
+        public void EhEnPassant_PeaoVaiParaCasaAlvo_RetornaVerdadeiro()
+        {
+            Peca peaoBranco = PecaEm('e', 2);
+            Peca peaoPreto = PecaEm('d', 7);
+
+            bool resultado = JogadasEspeciais.EhEnPassant(peaoBranco, Posicao('d', 6), peaoPreto, Posicao('d', 6));
+
+            Assert.True(resultado);
+        }
+
+        [Fact]
+        public void EhEnPassant_PeaoCapturaOVulneravelNaCasaDele_RetornaFalso()
+        {
+            Peca peaoBranco = PecaEm('e', 2);
+            Peca peaoPreto = PecaEm('d', 7);
+
+            bool resultado = JogadasEspeciais.EhEnPassant(peaoBranco, Posicao('d', 5), peaoPreto, Posicao('d', 6));
+
+            Assert.False(resultado);
+        }
+
+        [Fact]
+        public void EhEnPassant_PeaoDaMesmaCorDoVulneravelVaiParaCasaAlvo_RetornaFalso()
+        {
+            Peca outroPeaoPreto = PecaEm('c', 7);
+            Peca peaoPreto = PecaEm('d', 7);
+
+            bool resultado = JogadasEspeciais.EhEnPassant(outroPeaoPreto, Posicao('d', 6), peaoPreto, Posicao('d', 6));
+
+            Assert.False(resultado);
+        }
+
+        [Fact]
+        public void EhEnPassant_SemCasaAlvo_RetornaFalso()
+        {
+            Peca peaoBranco = PecaEm('e', 2);
+
+            bool resultado = JogadasEspeciais.EhEnPassant(peaoBranco, Posicao('d', 3), null, null);
+
+            Assert.False(resultado);
+        }
+
         private Peca PecaEm(char coluna, int linha)
         {
             return _partida.Tab.Peca(Posicao(coluna, linha));

@@ -16,6 +16,21 @@ namespace xadrez
             return peca is Rei && Math.Abs(destino.Coluna - origem.Coluna) == 2;
         }
 
+        public static bool EhEnPassant(Peca peca, Posicao destino, Peca? vulneravel, Posicao? casaAlvo)
+        {
+            return peca is Peao
+                && vulneravel != null
+                && casaAlvo != null
+                && peca.CorPeca != vulneravel.CorPeca
+                && destino.Linha == casaAlvo.Linha
+                && destino.Coluna == casaAlvo.Coluna;
+        }
+
+        public static Posicao CasaAlvoEnPassant(Posicao origemPeao, Posicao destinoPeao)
+        {
+            return new Posicao((origemPeao.Linha + destinoPeao.Linha) / 2, origemPeao.Coluna);
+        }
+
         public void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
         {
             var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);

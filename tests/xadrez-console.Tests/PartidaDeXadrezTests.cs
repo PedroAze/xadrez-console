@@ -21,6 +21,19 @@ namespace xadrez_console.Tests
             Assert.Null(PecaEm("d4"));
         }
 
+        [Fact]
+        public void RealizaJogada_EnPassant_CapturaOPeaoAoLadoDaOrigem()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("e4", "e5"); Jogar("d7", "d5");
+
+            Jogar("e5", "d6");
+
+            Assert.IsType<Peao>(PecaEm("d6"));
+            Assert.Null(PecaEm("d5"));
+            Assert.Null(PecaEm("e5"));
+        }
+
         private void Jogar(string origem, string destino)
         {
             _partida.RealizaJogada(Posicao(origem), Posicao(destino));
