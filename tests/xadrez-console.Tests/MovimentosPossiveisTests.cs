@@ -72,6 +72,77 @@ namespace xadrez_console.Tests
             Assert.Equal(new[] { "d3", "d4", "e2", "f3", "f4" }, movimentos);
         }
 
+        [Fact]
+        public void Peao_NoPrimeiroMovimento_AvancaUmaOuDuasCasas()
+        {
+            Assert.Equal(new[] { "e3", "e4" }, MovimentosDe("e2"));
+            Assert.Equal(new[] { "d5", "d6" }, MovimentosDe("d7"));
+        }
+
+        [Fact]
+        public void Peao_QueJaSeMoveu_AvancaSoUmaCasa()
+        {
+            Jogar("e2", "e3"); Jogar("d7", "d6");
+
+            Assert.Equal(new[] { "e4" }, MovimentosDe("e3"));
+            Assert.Equal(new[] { "d5" }, MovimentosDe("d6"));
+        }
+
+        [Fact]
+        public void Peao_BloqueadoNaFrente_NaoAvanca()
+        {
+            Jogar("e2", "e4"); Jogar("e7", "e5");
+
+            Assert.Empty(MovimentosDe("e4"));
+            Assert.Empty(MovimentosDe("e5"));
+        }
+
+        [Fact]
+        public void Peao_ComCasaDoPuloDuploOcupada_AvancaSoUmaCasa()
+        {
+            Jogar("b1", "c3"); Jogar("a7", "a6");
+            Jogar("c3", "e4"); Jogar("a6", "a5");
+
+            Assert.Equal(new[] { "e3" }, MovimentosDe("e2"));
+        }
+
+        [Fact]
+        public void Peao_AoLadoDePeaoQueNaoEstaVulneravel_NaoCapturaEnPassant()
+        {
+            Jogar("e2", "e4"); Jogar("d7", "d6");
+            Jogar("e4", "e5"); Jogar("d6", "d5");
+
+            Assert.Equal(new[] { "e6" }, MovimentosDe("e5"));
+        }
+
+        [Fact]
+        public void Peao_CapturaNaDiagonalParaFrente()
+        {
+            Jogar("e2", "e4"); Jogar("d7", "d5");
+
+            Assert.Equal(new[] { "d5", "e5" }, MovimentosDe("e4"));
+            Assert.Equal(new[] { "d4", "e4" }, MovimentosDe("d5"));
+        }
+
+        [Fact]
+        public void PeaoBranco_AoLadoDoVulneravel_PodeCapturarEnPassant()
+        {
+            Jogar("e2", "e4"); Jogar("a7", "a6");
+            Jogar("e4", "e5"); Jogar("d7", "d5");
+
+            Assert.Equal(new[] { "d6", "e6" }, MovimentosDe("e5"));
+        }
+
+        [Fact]
+        public void PeaoPreto_AoLadoDoVulneravel_PodeCapturarEnPassant()
+        {
+            Jogar("a2", "a3"); Jogar("d7", "d5");
+            Jogar("a3", "a4"); Jogar("d5", "d4");
+            Jogar("e2", "e4");
+
+            Assert.Equal(new[] { "d3", "e3" }, MovimentosDe("d4"));
+        }
+
         private string[] MovimentosDe(string casa)
         {
             bool[,] mat = _partida.Tab.Peca(Posicao(casa)).MovimentosPossiveis();
