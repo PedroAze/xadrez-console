@@ -4,6 +4,12 @@ namespace xadrez
 {
     internal class Cavalo : Peca
     {
+        private static readonly (int Linha, int Coluna)[] SaltosEmL =
+        {
+            (-1, -2), (-2, -1), (-2, 1), (-1, 2),
+            (1, 2), (2, 1), (2, -1), (1, -2)
+        };
+
         public Cavalo(Tabuleiro tab, Cor cor) : base(tab, cor)
         {
         }
@@ -15,52 +21,7 @@ namespace xadrez
 
         public override bool[,] MovimentosPossiveis()
         {
-            bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
-
-            Posicao pos = new Posicao(0, 0);
-
-            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 2);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha - 2, PosicaoPeca.Coluna - 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha - 2, PosicaoPeca.Coluna + 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 2);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 2);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha + 2, PosicaoPeca.Coluna + 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha + 2, PosicaoPeca.Coluna - 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 2);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-
-            return mat;
+            return MovimentosDeUmPasso(SaltosEmL);
         }
     }
 }

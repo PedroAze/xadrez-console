@@ -70,6 +70,20 @@
             return mat;
         }
 
+        protected bool[,] MovimentosDeUmPasso(IEnumerable<(int Linha, int Coluna)> passos)
+        {
+            bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
+            foreach (var passo in passos)
+            {
+                Posicao pos = new Posicao(PosicaoPeca.Linha + passo.Linha, PosicaoPeca.Coluna + passo.Coluna);
+                if (Tab.PosicaoValida(pos) && PodeMover(pos))
+                {
+                    mat[pos.Linha, pos.Coluna] = true;
+                }
+            }
+            return mat;
+        }
+
         private void MarcarCasasAteBloquear(bool[,] mat, int passoLinha, int passoColuna)
         {
             Posicao pos = new Posicao(PosicaoPeca.Linha + passoLinha, PosicaoPeca.Coluna + passoColuna);

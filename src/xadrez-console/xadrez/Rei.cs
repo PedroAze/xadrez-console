@@ -58,60 +58,7 @@ namespace xadrez
 
         private bool[,] MovimentosAdjacentes()
         {
-            bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
-
-            Posicao pos = new Posicao(0, 0);
-
-            //ACIMA
-            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //NE
-            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna + 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //DIREITA
-            pos = new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna + 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //SE
-            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna + 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //ABAIXO
-            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //SO
-            pos = new Posicao(PosicaoPeca.Linha + 1, PosicaoPeca.Coluna - 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //ESQUERDA
-            pos = new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna - 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-            //NO
-            pos = new Posicao(PosicaoPeca.Linha - 1, PosicaoPeca.Coluna - 1);
-            if (Tab.PosicaoValida(pos) && PodeMover(pos))
-            {
-                mat[pos.Linha, pos.Coluna] = true;
-            }
-
-            return mat;
+            return MovimentosDeUmPasso(Direcoes.Todas);
         }
 
         private bool TesteTorreParaRoque(Posicao pos)
