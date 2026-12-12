@@ -1,4 +1,4 @@
-using tabuleiro;
+﻿using tabuleiro;
 using xadrez;
 
 namespace xadrez_console.Tests
@@ -165,7 +165,7 @@ namespace xadrez_console.Tests
 
         private string[] MovimentosDe(string casa)
         {
-            bool[,] mat = _partida.Tab.Peca(Posicao(casa)).MovimentosPossiveis();
+            bool[,] mat = _partida.Tab.PecaExistente(Posicao(casa)).MovimentosPossiveis();
             var casas = new List<string>();
             for (int linha = 0; linha < 8; linha++)
             {

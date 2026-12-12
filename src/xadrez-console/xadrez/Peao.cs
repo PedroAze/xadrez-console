@@ -75,13 +75,13 @@ namespace xadrez
 
         private void MarcarEnPassant(bool[,] mat)
         {
-            if (PosicaoPeca.Linha != LinhaDoEnPassant)
+            if (PosicaoNoTabuleiro.Linha != LinhaDoEnPassant)
             {
                 return;
             }
             foreach (int lado in Lados)
             {
-                Posicao vizinho = new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna + lado);
+                Posicao vizinho = new Posicao(PosicaoNoTabuleiro.Linha, PosicaoNoTabuleiro.Coluna + lado);
                 if (Tab.PosicaoValida(vizinho) && ExisteInimigo(vizinho) && Tab.Peca(vizinho) == _partida.VulneravelEnPassant)
                 {
                     Posicao diagonal = Diagonal(lado);
@@ -92,12 +92,12 @@ namespace xadrez
 
         private Posicao Frente(int casas)
         {
-            return new Posicao(PosicaoPeca.Linha + Sentido * casas, PosicaoPeca.Coluna);
+            return new Posicao(PosicaoNoTabuleiro.Linha + Sentido * casas, PosicaoNoTabuleiro.Coluna);
         }
 
         private Posicao Diagonal(int lado)
         {
-            return new Posicao(PosicaoPeca.Linha + Sentido, PosicaoPeca.Coluna + lado);
+            return new Posicao(PosicaoNoTabuleiro.Linha + Sentido, PosicaoNoTabuleiro.Coluna + lado);
         }
 
         private bool Livre(Posicao pos)
@@ -107,7 +107,7 @@ namespace xadrez
 
         private bool ExisteInimigo(Posicao pos)
         {
-            Peca p = Tab.Peca(pos);
+            Peca? p = Tab.Peca(pos);
             return p != null && p.CorPeca != CorPeca;
         }
     }

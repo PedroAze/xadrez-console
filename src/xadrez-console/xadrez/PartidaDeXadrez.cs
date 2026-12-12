@@ -13,7 +13,7 @@ namespace xadrez
         private HashSet<Peca> _capturadas;
         private readonly JogadasEspeciais _jogadasEspeciais;
         public bool Xeque { get; private set; }
-        public Peca VulneravelEnPassant { get; private set; }
+        public Peca? VulneravelEnPassant { get; private set; }
         public Posicao? CasaAlvoEnPassant { get; private set; }
 
         public PartidaDeXadrez()
@@ -76,15 +76,16 @@ namespace xadrez
 
         public void ValidarPosicaoDeOrigem(Posicao pos)
         {
-            if (Tab.Peca(pos) == null)
+            Peca? peca = Tab.Peca(pos);
+            if (peca == null)
             {
                 throw new TabuleiroException("Não existe peça na posição de origem escolhida!");
             }
-            if (JogadorAtual != Tab.Peca(pos).CorPeca)
+            if (JogadorAtual != peca.CorPeca)
             {
                 throw new TabuleiroException("A peça de origem escolhida não é sua!");
             }
-            if (!Tab.Peca(pos).ExisteMovimentosPossiveis())
+            if (!peca.ExisteMovimentosPossiveis())
             {
                 throw new TabuleiroException("Não há movimentos possíveis para a peça de origem escolhida!");
             }
@@ -92,7 +93,7 @@ namespace xadrez
 
         public void ValidarPosicaoDeDestino(Posicao origem, Posicao destino)
         {
-            if (!Tab.Peca(origem).MovimentoPossivel(destino))
+            if (!Tab.PecaExistente(origem).MovimentoPossivel(destino))
             {
                 throw new TabuleiroException("Posição de destino inválida!");
             }
@@ -100,14 +101,14 @@ namespace xadrez
 
         public void RealizaJogada(Posicao origem, Posicao destino)
         {
-            Peca pecaCapturada = ExecutaMovimento(origem, destino);
+            Peca? pecaCapturada = ExecutaMovimento(origem, destino);
             if (EstaEmXeque(JogadorAtual))
             {
                 DesfazMovimento(origem, destino, pecaCapturada);
                 throw new TabuleiroException("Você não pode se colocar em xeque!");
             }
 
-            Peca p = Tab.Peca(destino);
+            Peca p = Tab.PecaExistente(destino);
 
             if (p is Peao)
             {
@@ -155,11 +156,11 @@ namespace xadrez
             }
         }
 
-        public Peca ExecutaMovimento(Posicao origem, Posicao destino)
+        public Peca? ExecutaMovimento(Posicao origem, Posicao destino)
         {
-            Peca p = Tab.RetirarPeca(origem);
+            Peca p = Tab.RetirarPecaExistente(origem);
             p.IncrementarQteMovimentos();
-            Peca pecaCapturada = Tab.RetirarPeca(destino);
+            Peca? pecaCapturada = Tab.RetirarPeca(destino);
             Tab.ColocarPeca(p, destino);
             if (pecaCapturada != null)
             {
@@ -179,9 +180,9 @@ namespace xadrez
             return pecaCapturada;
         }
 
-        public void DesfazMovimento(Posicao origem, Posicao destino, Peca pecaCapturada)
+        public void DesfazMovimento(Posicao origem, Posicao destino, Peca? pecaCapturada)
         {
-            Peca p = Tab.RetirarPeca(destino);
+            Peca p = Tab.RetirarPecaExistente(destino);
             p.DecrementarQteMovimentos();
             if (pecaCapturada != null)
             {
@@ -207,12 +208,12 @@ namespace xadrez
 
         public bool EstaEmXeque(Cor cor)
         {
-            Peca rei = Rei(cor);
+            Peca? rei = Rei(cor);
             if (rei == null)
             {
                 throw new TabuleiroException($"Não tem rei da cor {cor} no tabuleiro!");
             }
-            return CasaAtacadaPeloAdversario(rei.PosicaoPeca, cor);
+            return CasaAtacadaPeloAdversario(rei.PosicaoNoTabuleiro, cor);
         }
 
         public bool CasaAtacadaPeloAdversario(Posicao casa, Cor cor)
@@ -227,7 +228,7 @@ namespace xadrez
             return false;
         }
 
-        private Peca Rei(Cor cor)
+        private Peca? Rei(Cor cor)
         {
             foreach (Peca x in PecasEmJogo(cor))
             {
@@ -291,9 +292,9 @@ namespace xadrez
                     for (int j = 0; j < Tab.Colunas; j++)
                         if (mat[i, j])
                         {
-                            Posicao origem = x.PosicaoPeca;
+                            Posicao origem = x.PosicaoNoTabuleiro;
                             Posicao destino = new Posicao(i, j);
-                            Peca pecaCapturada = ExecutaMovimento(origem, destino);
+                            Peca? pecaCapturada = ExecutaMovimento(origem, destino);
                             bool testeXeque = EstaEmXeque(cor);
                             DesfazMovimento(origem, destino, pecaCapturada);
                             if (!testeXeque)

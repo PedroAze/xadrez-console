@@ -2,20 +2,20 @@
 {
     abstract class Peca
     {
-        public Posicao PosicaoPeca { get; protected set; }
+        public Posicao? PosicaoPeca { get; protected set; }
+        public Posicao PosicaoNoTabuleiro => PosicaoPeca ?? throw new InvalidOperationException("A peça não está no tabuleiro.");
         public Cor CorPeca { get; protected set; }
         public int QteMovimentos { get; protected set; }
         public Tabuleiro Tab { get; protected set; }
 
         public Peca(Tabuleiro tab, Cor cor)
         {
-            PosicaoPeca = null;
             Tab = tab;
             CorPeca = cor;
             QteMovimentos = 0;
         }
 
-        internal void DefinirPosicao(Posicao pos)
+        internal void DefinirPosicao(Posicao? pos)
         {
             PosicaoPeca = pos;
         }
@@ -75,7 +75,7 @@
             bool[,] mat = new bool[Tab.Linhas, Tab.Colunas];
             foreach (var passo in passos)
             {
-                Posicao pos = new Posicao(PosicaoPeca.Linha + passo.Linha, PosicaoPeca.Coluna + passo.Coluna);
+                Posicao pos = new Posicao(PosicaoNoTabuleiro.Linha + passo.Linha, PosicaoNoTabuleiro.Coluna + passo.Coluna);
                 if (Tab.PosicaoValida(pos) && PodeMover(pos))
                 {
                     mat[pos.Linha, pos.Coluna] = true;
@@ -86,7 +86,7 @@
 
         private void MarcarCasasAteBloquear(bool[,] mat, int passoLinha, int passoColuna)
         {
-            Posicao pos = new Posicao(PosicaoPeca.Linha + passoLinha, PosicaoPeca.Coluna + passoColuna);
+            Posicao pos = new Posicao(PosicaoNoTabuleiro.Linha + passoLinha, PosicaoNoTabuleiro.Coluna + passoColuna);
             while (Tab.PosicaoValida(pos) && PodeMover(pos))
             {
                 mat[pos.Linha, pos.Coluna] = true;
@@ -100,7 +100,7 @@
 
         protected bool PodeMover(Posicao pos)
         {
-            Peca p = Tab.Peca(pos);
+            Peca? p = Tab.Peca(pos);
             return p == null || p.CorPeca != CorPeca;
         }
     }

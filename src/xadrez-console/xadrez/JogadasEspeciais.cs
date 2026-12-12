@@ -32,7 +32,7 @@ namespace xadrez
         public void ExecutarRoque(Posicao origemRei, Posicao destinoRei)
         {
             var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = _tab.RetirarPeca(origemTorre);
+            Peca torre = _tab.RetirarPecaExistente(origemTorre);
             torre.IncrementarQteMovimentos();
             _tab.ColocarPeca(torre, destinoTorre);
         }
@@ -40,7 +40,7 @@ namespace xadrez
         public void DesfazerRoque(Posicao origemRei, Posicao destinoRei)
         {
             var (origemTorre, destinoTorre) = PosicoesDaTorreNoRoque(origemRei, destinoRei);
-            Peca torre = _tab.RetirarPeca(destinoTorre);
+            Peca torre = _tab.RetirarPecaExistente(destinoTorre);
             torre.DecrementarQteMovimentos();
             _tab.ColocarPeca(torre, origemTorre);
         }
@@ -66,12 +66,12 @@ namespace xadrez
         public Peca ExecutarEnPassant(Peca peaoQueCapturou, Posicao destino)
         {
             Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
-            return _tab.RetirarPeca(posicaoPeaoCapturado);
+            return _tab.RetirarPecaExistente(posicaoPeaoCapturado);
         }
 
         public void DesfazerEnPassant(Peca peaoQueCapturou, Posicao destino)
         {
-            Peca peaoCapturado = _tab.RetirarPeca(destino);
+            Peca peaoCapturado = _tab.RetirarPecaExistente(destino);
             Posicao posicaoPeaoCapturado = PosicaoDoPeaoCapturado(peaoQueCapturou, destino);
             _tab.ColocarPeca(peaoCapturado, posicaoPeaoCapturado);
         }

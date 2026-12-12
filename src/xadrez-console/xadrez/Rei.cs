@@ -24,11 +24,11 @@ namespace xadrez
             bool[,] mat = MovimentosAdjacentes();
             if (PodeFazerRoque(DistanciaDaTorreNoRoquePequeno))
             {
-                mat[PosicaoPeca.Linha, PosicaoPeca.Coluna + 2] = true;
+                mat[PosicaoNoTabuleiro.Linha, PosicaoNoTabuleiro.Coluna + 2] = true;
             }
             if (PodeFazerRoque(DistanciaDaTorreNoRoqueGrande))
             {
-                mat[PosicaoPeca.Linha, PosicaoPeca.Coluna - 2] = true;
+                mat[PosicaoNoTabuleiro.Linha, PosicaoNoTabuleiro.Coluna - 2] = true;
             }
             return mat;
         }
@@ -70,13 +70,12 @@ namespace xadrez
 
         private Posicao NaMesmaLinha(int distancia)
         {
-            return new Posicao(PosicaoPeca.Linha, PosicaoPeca.Coluna + distancia);
+            return new Posicao(PosicaoNoTabuleiro.Linha, PosicaoNoTabuleiro.Coluna + distancia);
         }
 
         private bool TesteTorreParaRoque(Posicao pos)
         {
-            Peca p = Tab.Peca(pos);
-            return p != null && p is Torre && p.CorPeca == CorPeca && p.QteMovimentos == 0;
+            return Tab.Peca(pos) is Torre torre && torre.CorPeca == CorPeca && torre.QteMovimentos == 0;
         }
     }
 }

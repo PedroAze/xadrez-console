@@ -1,4 +1,4 @@
-using tabuleiro;
+﻿using tabuleiro;
 using xadrez;
 
 namespace xadrez_console.Tests
@@ -103,7 +103,7 @@ namespace xadrez_console.Tests
 
         private Peca PecaEm(char coluna, int linha)
         {
-            return _partida.Tab.Peca(Posicao(coluna, linha));
+            return _partida.Tab.PecaExistente(Posicao(coluna, linha));
         }
 
         private static Posicao Posicao(char coluna, int linha)

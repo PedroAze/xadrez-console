@@ -1,4 +1,4 @@
-using tabuleiro;
+﻿using tabuleiro;
 using xadrez;
 
 namespace xadrez_console.Tests
@@ -73,10 +73,8 @@ namespace xadrez_console.Tests
 
             Assert.Throws<TabuleiroException>(() => Jogar("e1", "g1"));
 
-            Peca rei = PecaEm("e1");
-            Peca torre = PecaEm("h1");
-            Assert.IsType<Rei>(rei);
-            Assert.IsType<Torre>(torre);
+            Rei rei = Assert.IsType<Rei>(PecaEm("e1"));
+            Torre torre = Assert.IsType<Torre>(PecaEm("h1"));
             Assert.Null(PecaEm("f1"));
             Assert.Null(PecaEm("g1"));
             Assert.Equal(0, rei.QteMovimentos);
@@ -199,7 +197,7 @@ namespace xadrez_console.Tests
             _partida.RealizaJogada(Posicao(origem), Posicao(destino));
         }
 
-        private Peca PecaEm(string casa)
+        private Peca? PecaEm(string casa)
         {
             return _partida.Tab.Peca(Posicao(casa));
         }

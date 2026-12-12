@@ -71,7 +71,7 @@ namespace xadrez_console
             Console.BackgroundColor = fundoOriginal;
         }
 
-        public static void ImprimirPeca(Peca peca)
+        public static void ImprimirPeca(Peca? peca)
         {
             if (peca == null)
             {
@@ -120,7 +120,7 @@ namespace xadrez_console
 
         public static PosicaoXadrez LerPosicaoXadrez()
         {
-            string s = Console.ReadLine();
+            string s = Console.ReadLine() ?? "";
             char coluna = s[0];
             int linha = int.Parse(s[1] + "");
 

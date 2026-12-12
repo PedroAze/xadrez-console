@@ -1,4 +1,4 @@
-using tabuleiro;
+﻿using tabuleiro;
 using xadrez;
 
 namespace xadrez_console.Tests
@@ -47,7 +47,7 @@ namespace xadrez_console.Tests
 
         private Peca PecaEm(string casa)
         {
-            return _partida.Tab.Peca(Posicao(casa));
+            return _partida.Tab.PecaExistente(Posicao(casa));
         }
 
         private static bool Em(bool[,] mat, string casa)
