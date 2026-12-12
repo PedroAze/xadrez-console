@@ -134,10 +134,28 @@ history:
 - **Encapsulation:** a piece's position and colour can no longer be set from
   outside (`protected set`). The board moves pieces through a dedicated method.
 - **Comments replaced by names:** blocks marked `// #SpecialMove castling` became
-  methods whose names say what they do.
-- **No duplication:** kingside and queenside castling share one method. Only the
-  rook's squares differ.
+  methods whose names say what they do, such as `PodeFazerRoque` (can castle)
+  and `CasasAteATorreVazias` (squares up to the rook are empty). One comment
+  is left in the whole project, explaining a design choice that a name cannot.
+- **No duplication:**
+  - Kingside and queenside castling share one method. Only the rook's squares
+    differ.
+  - Rook, bishop and queen share one sliding loop (`MovimentosDeslizando`) and
+    differ only in the directions they receive.
+  - Knight and king share a one-step method (`MovimentosDeUmPasso`) and are
+    described by their list of steps.
+  - The "empty or enemy square" check lived in five identical copies; it is now
+    one method in the base class.
+- **Small functions:** the pawn's single long method was split into advances,
+  captures and en passant, each a few lines long.
 - **Single responsibility:** special moves extracted from the match class.
+- **Value object:** `Posicao` is a `record`, so two positions with the same row
+  and column are equal and a position cannot be changed after it is created.
+- **Nullable reference types with zero warnings:** a type is marked nullable
+  only where absence is part of the game (an empty square, no capture, a
+  captured piece). Where absence would be a bug, methods such as
+  `PecaExistente` throw an exception with a clear message instead of hiding the
+  warning with the `!` operator.
 - **Formatting:** methods ordered top-down (the *stepdown rule*), and C# naming
   conventions applied throughout (PascalCase members, `_camelCase` fields). The
   course code used Java-style camelCase.
@@ -151,7 +169,8 @@ history:
 
 Based on the chess project from Nelio Alves' C# object-oriented programming
 course ([original code](https://github.com/acenelio/xadrez-console)). The
-refactoring, the bug fix and the test suite are my own work.
+refactoring, the fixes for the three bugs listed under [Tests](#tests) and the
+test suite are my own work.
 
 ## Glossary
 
