@@ -102,13 +102,26 @@ and the castling rule use it.
 
 ## Tests
 
-22 xUnit tests:
+42 xUnit tests:
 
-| File | What it covers |
+| File | Tests | What it covers |
+|---|---:|---|
+| `MovimentosPossiveisTests` | 16 | each piece's possible moves: sliding pieces stop at the first blocker, knight jumps, king steps, pawn advances, captures and en passant |
+| `PartidaDeXadrezTests` | 14 | real move sequences: en passant, castling (executed, rejected, and every case where it must not be offered), checkmate (Fool's Mate, Scholar's Mate) and a check that is *not* mate |
+| `JogadasEspeciaisTests` | 9 | the "is castling?" / "is en passant?" rules in isolation |
+| `CasasAtacadasTests` | 3 | attacked squares vs. possible moves for pawns and kings |
+
+**Bugs found in the course code** were fixed test-first: open an issue, commit
+a test that reproduces it and fails, then commit the fix that makes it pass.
+
+| Issue | Bug |
 |---|---|
-| `JogadasEspeciaisTests` | the "is castling?" / "is en passant?" rules in isolation |
-| `CasasAtacadasTests` | attacked squares vs. possible moves for pawns and kings |
-| `PartidaDeXadrezTests` | real move sequences: en passant, the bug above, castling (executed, rejected, and through an attacked square), checkmate (Fool's Mate, Scholar's Mate) and a check that is *not* mate |
+| #1 | undoing a normal capture of the pawn vulnerable to en passant put it back on the wrong square |
+| #2 | the king could castle through a square attacked by the opponent |
+| #3 | a pawn could jump over a piece on its first two-square move |
+
+**Refactorings were protected by characterization tests**: tests written
+before changing the code, passing on both the old and the new version.
 
 Each test was validated by breaking the production code on purpose and checking
 that the test fails.
