@@ -1,5 +1,7 @@
 # Console Chess in C#
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A two-player chess game that runs in the terminal, written in C# / .NET 10.
 It started as the capstone project of an object-oriented programming course and
 was then refactored on my own, applying *Clean Code* principles and adding an
@@ -9,6 +11,8 @@ automated test suite.
 > Portuguese names (`Tabuleiro` = board, `Peca` = piece, `PartidaDeXadrez` =
 > chess match). I kept them so the history stays readable against the original
 > course code. A short glossary is at the end.
+
+![Gameplay: Scholar's Mate played move by move in the terminal, ending in checkmate](docs/media/gameplay.gif)
 
 ## Running
 
@@ -186,3 +190,8 @@ test suite are my own work.
 | en passant | en passant |
 | xeque / xeque-mate | check / checkmate |
 | rei, dama, torre, bispo, cavalo, peão | king, queen, rook, bishop, knight, pawn |
+
+## License
+
+[MIT](LICENSE) — the refactor, fixes and tests are free to reuse; see
+[Credits](#credits) for the original course code this project is based on.
