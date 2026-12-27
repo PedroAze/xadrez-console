@@ -1,10 +1,8 @@
 # Console Chess in C#
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
 A two-player chess game that runs in the terminal, written in C# / .NET 10.
 It started as the capstone project of an object-oriented programming course and
-was then refactored on my own, applying *Clean Code* principles and adding an
+was then refactored with help from Claude (Anthropic's AI assistant), applying *Clean Code* principles and adding an
 automated test suite.
 
 > **About the names:** the course was in Portuguese, so classes and methods use
@@ -174,7 +172,8 @@ history:
 Based on the chess project from Nelio Alves' C# object-oriented programming
 course ([original code](https://github.com/acenelio/xadrez-console)). The
 refactoring, the fixes for the three bugs listed under [Tests](#tests) and the
-test suite are my own work.
+test suite came after the course and were done with Claude; those commits carry a
+`Co-Authored-By` line.
 
 ## Glossary
 
@@ -190,8 +189,3 @@ test suite are my own work.
 | en passant | en passant |
 | xeque / xeque-mate | check / checkmate |
 | rei, dama, torre, bispo, cavalo, peão | king, queen, rook, bishop, knight, pawn |
-
-## License
-
-[MIT](LICENSE) — the refactor, fixes and tests are free to reuse; see
-[Credits](#credits) for the original course code this project is based on.
